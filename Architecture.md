@@ -25,6 +25,8 @@ Airline-Passenger-Classifier-Python-MLP-Classifier-Python/
 4. `podziel_dane_stratyfikowane` splits 70/15/15 stratified by `Class` (90,915 / 19,482 / 19,483).
 5. `fit_preprocessor(train_df)` fits median imputation and `StandardScaler` for the 18 numeric columns and mode imputation plus `OneHotEncoder(handle_unknown="ignore")` for the 3 categorical ones. `transformuj_cechy` applies them to all splits, giving 24 input features.
 
+![Distribution of the Class target showing Business and Eco near-parity and Eco Plus as a small minority class](https://raw.githubusercontent.com/dawidolko/Airline-Passenger-Classifier-Python-MLP-Classifier-Python/main/results/airline/plots/class_distribution.png)
+
 ## Model (`model.py`)
 
 `AirlineMLP` stacks hidden blocks of `Linear -> BatchNorm1d -> ReLU -> Dropout` and ends with a 3-unit output layer. `wybierz_urzadzenie` picks CUDA, then MPS, then CPU.
@@ -36,6 +38,8 @@ Airline-Passenger-Classifier-Python-MLP-Classifier-Python/
 - Baseline: `baseline_MLP128_64` (dropout 0.2, lr 1e-3, up to 35 epochs, patience 6). Tuned: the best grid configuration (up to 30 epochs, patience 5)
 - Random Forest: `RandomForestClassifier(random_state=42, n_jobs=-1)` with default hyperparameters
 - All three are evaluated once on the test split; metrics, reports, plots and metadata are written to `results/airline/`
+
+![Validation F1-macro across the 18 grid-search configurations](https://raw.githubusercontent.com/dawidolko/Airline-Passenger-Classifier-Python-MLP-Classifier-Python/main/results/airline/plots/grid_search_comparison.png)
 
 ## Data flow
 
@@ -52,3 +56,5 @@ flowchart LR
     T & BL & RF -->|test, once| R[results/airline: CSV, TXT, JSON, plots]
     R --> S[streamlit_app.py]
 ```
+
+![Pipeline diagram: combining the Kaggle train and test CSVs, a stratified 70/15/15 split, preprocessing fitted on train only, an 18-configuration MLP grid search validated on the validation split, training of the baseline and tuned models plus a Random Forest reference, and a single final evaluation on the test split](https://raw.githubusercontent.com/dawidolko/Airline-Passenger-Classifier-Python-MLP-Classifier-Python/main/docs/diagrams/pipeline.svg)

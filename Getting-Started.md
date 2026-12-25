@@ -50,6 +50,8 @@ You can also start a run from the dashboard sidebar (**Run the full experiment**
 
 A run overwrites the committed files.
 
+![Training and validation loss alongside validation F1-macro across epochs](https://raw.githubusercontent.com/dawidolko/Airline-Passenger-Classifier-Python-MLP-Classifier-Python/main/results/airline/plots/loss_and_f1_history.png)
+
 ## Notebook
 
 `docs/airline_passenger_satisfaction_mlp_project2.ipynb` uses the same `airline_project` package. It is committed without saved outputs.
